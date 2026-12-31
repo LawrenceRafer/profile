@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Jhon Lawrence C. Rafer — personal portfolio. Libona, Bukidnon.">
+<title>Jhon Lawrence C. Rafer | Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--gold:#d9b45a;--bg:#0b0b0c;--bg2:#151618;--card:#1a1b1e;--text:#f4f4f4;--muted:#a3a5aa;--line:#2a2b2f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+
+/* top bar */
+header{position:fixed;top:0;left:0;right:0;z-index:20;padding:26px clamp(20px,5vw,60px);display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#0b0b0cdd,transparent)}
+.logo{font-weight:800;font-size:1.25rem;line-height:1.1}
+.logo small{display:block;color:var(--gold);font-size:.55rem;letter-spacing:.2em}
+.menu{display:flex;gap:30px;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.menu a{color:#d4d5d8;transition:.2s}.menu a:hover,.menu a.on{color:var(--gold)}
+
+/* hero (split screen) */
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;background:repeating-linear-gradient(115deg,#0b0b0c 0 38px,#101011 38px 76px)}
+.hero::after{content:"";position:absolute;right:0;top:0;width:50%;height:100%;background:radial-gradient(circle at 55% 38%,#3a3426 0,#1a1a1c 38%,#121214 75%)}
+.hero-text{position:relative;z-index:2;align-self:center;padding:120px 0 80px clamp(90px,12vw,190px);padding-right:30px;margin-right:-120px}
+.nums{position:absolute;left:clamp(20px,5vw,60px);top:50%;transform:translateY(-50%);display:grid;gap:10px;z-index:3;font-weight:700;font-size:1.05rem}
+.nums a{color:#6b6d72}.nums a:hover,.nums a.on{color:var(--gold)}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1.12;font-weight:800}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:.9rem;max-width:400px;margin:20px 0 32px}
+.btn{display:inline-flex;gap:12px;align-items:center;background:var(--gold);color:#17130a;padding:14px 28px;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:.2s;border:2px solid var(--gold)}
+.btn:hover{background:transparent;color:var(--gold)}
+.hero-photo{position:relative;z-index:1;align-self:end;justify-self:center;height:min(88vh,760px)}
+.hero-photo img{height:100%;width:auto;display:block;filter:drop-shadow(0 0 40px #0008)}
+
+.hero-social{display:flex;gap:12px;margin-top:26px}
+.hero-social a{width:44px;height:44px;border:2px solid #3a3b40;display:grid;place-items:center;font-size:1.15rem;transition:.2s}
+.hero-social a:hover{background:var(--gold);border-color:var(--gold);color:#17130a}
+/* sections */
+section{padding:100px 0}
+.alt{background:var(--bg2)}
+.eyebrow{color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;line-height:1.2;margin:8px 0 34px}
+h2::after{content:"";display:block;width:50px;height:3px;background:var(--gold);margin-top:14px}
+.about{display:grid;grid-template-columns:.75fr 1.25fr;gap:50px;align-items:center}
+.frame{height:400px;display:grid;place-items:end center;background:radial-gradient(circle at 50% 40%,#3a3426,#1a1b1e 70%);border:1px solid var(--line);border-bottom:4px solid var(--gold)}
+.frame img{height:86%;width:auto;display:block}
+.lead{color:var(--muted);margin-bottom:26px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fact{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);padding:14px 18px}
+.fact small{display:block;color:var(--gold);font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.fact span{font-size:.92rem;font-weight:600}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);padding:30px;transition:.2s;position:relative}
+.card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.card .no{position:absolute;right:24px;top:16px;font-size:2.6rem;font-weight:800;color:#2a2b2f}
+.card .ico{width:50px;height:50px;border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:1.2rem;margin-bottom:18px}
+.card h3{font-size:1.1rem}.card p{color:var(--muted);font-size:.88rem}
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px}
+.row{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);padding:16px 18px;margin-bottom:14px;font-weight:600;font-size:.9rem}
+.row .ico{width:44px;height:44px;flex:none;border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center}
+.row small{display:block;color:var(--gold);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase}
+a.row:hover{border-color:var(--gold)}
+.social{display:flex;gap:12px;margin-top:20px}
+.social a{width:46px;height:46px;border:2px solid var(--line);display:grid;place-items:center;font-size:1.2rem;transition:.2s}
+.social a:hover{background:var(--gold);border-color:var(--gold);color:#17130a}
+#map{min-height:360px;border:1px solid var(--gold);position:relative;z-index:0}
+.pin{font-size:2.5rem;color:var(--gold);filter:drop-shadow(0 3px 3px #000a)}
+footer{background:#000;color:#777;text-align:center;padding:24px;font-size:.78rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+@media(max-width:860px){
+ .menu{display:none}
+ .hero{grid-template-columns:1fr;min-height:auto;padding-top:90px}
+ .hero::after{width:100%;height:55%;top:auto;bottom:0}
+ .hero-text{padding:30px 24px 0;margin:0}
+ .hero-photo{height:380px;margin-top:20px}
+ .nums{display:none}
+ .about,.edu,.contact,.facts{grid-template-columns:1fr}
+ .frame{height:340px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* photos blend into the page even if the picture has a dark background */
+.hero-photo img{-webkit-mask-image:linear-gradient(to right,transparent,#000 22%,#000 78%,transparent),linear-gradient(to bottom,transparent,#000 18%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 22%,#000 78%,transparent),linear-gradient(to bottom,transparent,#000 18%);mask-composite:intersect}
+/* about photo: stands on the gold line inside the frame */
+.frame{position:relative;overflow:hidden;place-items:end center}
+.frame::before{content:"JLR";position:absolute;left:50%;top:18%;transform:translateX(-50%);font-size:7rem;font-weight:800;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px #d9b45a55}
+.frame::after{content:"";position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:62%;height:16px;border-radius:50%;background:#000a;filter:blur(6px)}
+.frame img{position:relative;z-index:1;height:88%;max-width:100%;object-fit:contain}
+/* projects + experience */
+.chip{display:inline-block;background:#2a2517;color:var(--gold);font-size:.7rem;font-weight:700;letter-spacing:.06em;padding:3px 14px;border:1px solid #4a3f22;margin-top:14px}
+.card .chip:first-child{margin:0 0 12px}
+.edu .wide{grid-column:1/-1}
+.stack{display:grid;gap:16px}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">JLR<small>PERSONAL PORTFOLIO</small></a>
+  <nav class="menu" id="menu"><a href="#home" class="on">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+<section class="hero" id="home" style="padding:0">
+  <div class="nums" id="nums"><a href="#home" class="on">01.</a><a href="#about">02.</a><a href="#projects">03.</a></div>
+  <div class="hero-text">
+    <h1>Hi, I'm <span>Jhon Lawrence</span> Rafer</h1>
+    <p>Welcome to my personal portfolio. I'm from Libona, Bukidnon. Learn more about me, my education, and how to reach me.</p>
+    <a class="btn" href="#about">About me <i class="fa-solid fa-arrow-right"></i></a>
+    <div class="hero-social">
+      <a href="https://github.com/" data-github target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://www.linkedin.com/" data-linkedin target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+  </div>
+  <!-- MAIN PHOTO: replace portrait.png (keep it in the same folder as this file) -->
+  <div class="hero-photo"><img src="f68133d5-815a-441f-80f4-ac8a7068aca3.jfif" alt="Jhon Lawrence C. Rafer"></div>
+</section>
+
+<section id="about"><div class="wrap about">
+  <!-- ABOUT PHOTO: replace full-body.png (keep it in the same folder as this file) -->
+  <div class="frame"><img src="14978f5b-1f85-44d9-b261-f4ad3cd9ed68.png" alt="Jhon Lawrence C. Rafer standing"></div>
+  <div>
+    <p class="eyebrow">Who I am</p><h2>About Me</h2>
+    <p class="lead">I'm Jhon Lawrence C. Rafer, from Purok 4B, Laturan, Libona, Bukidnon. This portfolio shares a little about who I am, where I studied, and where you can find me.</p>
+    <div class="facts">
+      <div class="fact"><small>Full name</small><span>Jhon Lawrence C. Rafer</span></div>
+      <div class="fact"><small>Birthday</small><span>February 11, 2005</span></div>
+      <div class="fact"><small>Age</small><span id="age">—</span></div>
+      <div class="fact"><small>Location</small><span>Laturan, Libona, Bukidnon</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="alt" id="projects"><div class="wrap">
+  <p class="eyebrow">My work</p><h2>Projects &amp; Development</h2>
+  <div class="edu">
+    <article class="card"><span class="no">01</span><div class="ico"><i class="fa-solid fa-chart-line"></i></div><h3>COMBAT</h3><p>A capstone project that predicts poverty.</p><span class="chip">Capstone Project</span></article>
+    <article class="card"><span class="no">02</span><div class="ico"><i class="fa-solid fa-basketball"></i></div><h3>HoopSync Basketball</h3><p>A basketball web application concept to help players coordinate games, find opponents, and manage court scheduling.</p><span class="chip">PHP · MySQL</span></article>
+    <article class="card wide"><span class="no">03</span><div class="ico"><i class="fa-solid fa-code"></i></div><h3>Personal &amp; Coursework Projects</h3><p>Exercises and prototypes in website development, database operations, interface design, and programming fundamentals.</p><span class="chip">HTML · CSS · JavaScript · PHP</span></article>
+  </div>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <p class="eyebrow">My background</p><h2>Education</h2>
+  <div class="edu">
+    <article class="card"><span class="no">01</span><div class="ico"><i class="fa-solid fa-school"></i></div><h3>Laturan Elementary School</h3><p>Elementary</p></article>
+    <article class="card"><span class="no">02</span><div class="ico"><i class="fa-solid fa-graduation-cap"></i></div><h3>Libona National High School</h3><p>High school</p></article>
+  </div>
+</div></section>
+
+<section class="alt" id="experience"><div class="wrap">
+  <p class="eyebrow">Beyond the classroom</p><h2>Experience &amp; Activities</h2>
+  <div class="stack">
+    <article class="card"><span class="chip">Academic project</span><h3>System Analysis &amp; Development</h3><p>Participated in planning, designing, developing, and documenting software projects as part of coursework.</p></article>
+    <article class="card"><span class="chip">Programmer · School project</span><h3>Basketball HoopMatch</h3><p>Programming work for a basketball project.</p></article>
+    <article class="card"><span class="chip">Programmer · School project</span><h3>MuscleMotive</h3><p>Programming work for the MuscleMotive project.</p></article>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <p class="eyebrow">Find me</p><h2>Contact</h2>
+  <div class="contact">
+    <div>
+      <a class="row" id="emailRow" href="#" hidden><span class="ico"><i class="fa-solid fa-envelope"></i></span><span><small>Email</small><span id="emailText"></span></span></a>
+      <div class="row"><span class="ico"><i class="fa-solid fa-location-dot"></i></span><span><small>Location</small>Purok 4B, Laturan, Libona, Bukidnon</span></div>
+      <div class="social">
+        <a href="https://github.com/" data-github target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/" data-linkedin target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.facebook.com/" data-facebook target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      </div>
+    </div>
+    <div id="map" role="region" aria-label="Map of Laturan, Libona, Bukidnon"></div>
+  </div>
+</div></section>
+</main>
+<footer>© <span id="y"></span> Jhon Lawrence C. Rafer · Personal Portfolio</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+// ===== EDIT HERE: contact email and social links (leave EMAIL empty to hide the email row) =====
+const EMAIL    = '';                          // e.g. 'yourname@gmail.com'
+const GITHUB   = 'https://github.com/';       // e.g. https://github.com/username
+const LINKEDIN = 'https://www.linkedin.com/'; // e.g. https://www.linkedin.com/in/username
+const FACEBOOK = 'https://www.facebook.com/'; // e.g. https://www.facebook.com/username
+
+document.querySelectorAll('[data-github]').forEach(a => a.href = GITHUB);
+document.querySelectorAll('[data-linkedin]').forEach(a => a.href = LINKEDIN);
+document.querySelectorAll('[data-facebook]').forEach(a => a.href = FACEBOOK);
+if (EMAIL) { const r = document.getElementById('emailRow'); r.hidden = false; r.href = 'mailto:' + EMAIL; document.getElementById('emailText').textContent = EMAIL; }
+document.getElementById('y').textContent = new Date().getFullYear();
+
+// age from birthday (February 11, 2005)
+const t = new Date(), b = new Date(2005, 1, 11);
+let age = t.getFullYear() - b.getFullYear();
+if (t < new Date(t.getFullYear(), 1, 11)) age--;
+document.getElementById('age').textContent = age + ' years old';
+
+// highlight current section in the menu and the 01 / 02 / 03 numbers
+const menuLinks = [...document.querySelectorAll('#menu a')], numLinks = [...document.querySelectorAll('#nums a')];
+const numFor = { home: '#home', about: '#about', projects: '#projects', education: '#about', experience: '#projects', contact: '#projects' };
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const id = e.target.id;
+  menuLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+  numLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === numFor[id]));
+}), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section').forEach(s => io.observe(s));
+
+// map: Laturan, Libona (center of the barangay — replace with exact house coordinates if wanted)
+if (window.L) {
+  const spot = [8.3067, 124.7686];
+  const map = L.map('map', { scrollWheelZoom: false }).setView(spot, 14);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+  const icon = L.divIcon({ className: '', html: '<i class="pin fa-solid fa-location-dot"></i>', iconSize: [32, 42], iconAnchor: [16, 42], popupAnchor: [0, -40] });
+  L.marker(spot, { icon }).addTo(map).bindPopup('<b>Jhon Lawrence C. Rafer</b><br>Purok 4B, Laturan, Libona, Bukidnon').openPopup();
+} else { document.getElementById('map').textContent = 'Map could not load.'; }
+</script>
+</body>
+</html>
